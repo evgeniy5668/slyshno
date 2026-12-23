@@ -1,0 +1,8 @@
+Слышно для Mac · 2.3.0 (7) · тестовая сборка
+macOS 15+ · arm64 и x86_64 · локальная подпись ad hoc без Developer ID и нотариализации.
+GigaAM v3 Russian CTC INT8 с пунктуацией · GigaAM-LICENSE.txt (MIT)
+Пример из work/GigaAM-v3/example.wav, 16 кГц, без заголовка WAV.
+sherpa-onnx 2.0.3 · LICENSE (Apache 2.0) · k2-fsa/sherpa-onnx
+ONNX Runtime 1.28.2 · ORT-LICENSE и ORT-ThirdPartyNotices.txt
+Сборка Windows · Zig 0.14.1 и apple-codesign 0.29.0.
+Модель работает на CPU в отдельном процессе. В приложении нет загрузчика моделей.

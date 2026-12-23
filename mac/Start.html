@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слышно · Первая встреча на Mac</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c1b35;font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8f8fc}main{max-width:1160px;margin:auto;padding:0 40px}
+header,footer,nav,.row,.top{display:flex;align-items:center;gap:12px}header{height:94px;font-weight:650;font-size:23px;letter-spacing:-.7px}header span,footer span{margin-left:auto;color:#64647a;font-size:14px;font-weight:450;letter-spacing:0}
+section{display:grid;grid-template-columns:1fr 1fr;border:1px solid #fff;background:white;border-radius:38px;overflow:hidden;box-shadow:0 22px 65px #2929560c}
+article{padding:42px 44px 39px;min-height:509px;display:flex;flex-direction:column}
+button{color:inherit;border:0;cursor:pointer;background:#eeeff7;font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;border-radius:30px;padding:14px 24px}button:hover{filter:brightness(.93)}button:focus-visible,summary:focus-visible{outline:3px solid #5b47fb;outline-offset:3px}
+nav{gap:7px;margin-bottom:33px}nav button{padding:0;height:6px;flex:1;background:#e8e8f1;position:relative}nav button:before{content:"";position:absolute;inset:-10px 0}nav .past{background:#aea6fd}nav [aria-current=true]{background:linear-gradient(95deg,#5654ef,#985cf7)}
+small{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#6246d3}
+h1{font-size:clamp(35px,3.8vw,52px);line-height:1.04;letter-spacing:-.05em;margin:12px 0 23px;font-weight:650}
+p{margin:0 0 14px;color:#42445b}strong{font-weight:620;color:#212139}
+.hint{font-size:14px;color:#63647b}.actions{margin-top:auto;padding-top:14px}#next{color:white;background:#292747;padding:15px 26px}#back:disabled{display:none}
+aside{position:relative;display:grid;place-items:center;min-height:505px;overflow:hidden;border-radius:36px;background:radial-gradient(ellipse at 82% 10%,#ffdec6,transparent 46%),radial-gradient(ellipse at 8% 93%,#7aecff,transparent 49%),linear-gradient(142deg,#b3baff,#a689ff 52%,#efc1fb)}
+aside:before,aside:after{content:"";position:absolute;width:135%;height:78%;border:1px solid #fff9;border-radius:49%;transform:rotate(-38deg);box-shadow:inset 4px 8px 40px #fff9,0 -10px 30px #6747e82b;top:44%;left:0}
+aside:after{top:53%;left:5%;transform:rotate(-31deg)}
+.panel{position:relative;z-index:1;width:min(370px,92%);color:#24233c;background:linear-gradient(135deg,#ffffffda,#faf9ffd9 55%,#eae6ffad);border:1px solid #fffc;backdrop-filter:blur(26px);border-radius:32px;box-shadow:0 24px 60px #30227838,inset 0 1px 3px white;padding:20px;text-align:center;font-size:13px}
+.top{font-weight:650;font-size:24px;letter-spacing:-.8px;gap:8px}.top .pill{margin-left:auto}.pill,.row i{font-style:normal;font-size:13px;font-weight:550;letter-spacing:0;padding:9px 13px;border-radius:28px;background:#8483bb24}
+.wave{width:100%;height:118px;object-fit:contain;display:block}.row i{flex:1;white-space:nowrap}.panel .row{gap:9px;margin:10px 0}.rec{color:white;background:#292847;margin:12px 0 10px;padding:14px;border-radius:30px;font-size:16px;font-weight:600;position:relative}.rec:before,.red{content:"";background:#ff465f;width:13px;height:13px;border-radius:50%;display:inline-block}.rec:before{position:absolute;left:28px;top:19px}
+.panel .row:nth-last-child(2) i:nth-child(2){flex:2}.fine{font-size:12px;color:#55536c;margin-top:16px}.focus{outline:3px solid #7356ed;outline-offset:2px}.caption{position:absolute;bottom:13px;color:#342555;z-index:2;font-size:12px}
+.test .row{justify-content:space-between;font-size:20px;font-variant-numeric:tabular-nums}.levels{width:27%;display:grid;gap:7px}.levels b{height:6px;border-radius:12px;background:linear-gradient(90deg,#6750ff 74%,#dad7ea 74%)}.levels b+b{background:linear-gradient(90deg,#0ca997 50%,#dad7ea 50%)}.test .pill{background:#292847;color:white;padding:11px 18px}.test .stop{background:#e62b52;color:white;padding:12px 16px}.test .row i{flex:0;padding:12px 16px}.test p{margin:18px 0 0}.test .green{background:#008e87}
+[hidden]{display:none!important}footer{padding:24px 4px 30px;align-items:baseline;color:#52516a;font-size:14px}summary{cursor:pointer;font-weight:600}details{max-width:700px}details p{margin:12px 0}footer span{white-space:nowrap}
+@media(max-width:940px){main{padding:0 18px}article{padding:32px 22px}section{grid-template-columns:1fr 1fr}.panel{padding:16px}.row i{padding:9px 8px}}
+@media(max-width:760px){section{display:block}main{max-width:560px;padding:0 10px}header{height:66px;padding:0 8px;font-size:20px}header span{font-size:12px}article{min-height:0;padding:27px 22px}nav{margin-bottom:20px}aside{min-height:480px}footer span{display:none}.panel{width:96%;max-width:370px}.top{font-size:20px}.top .pill,.row i{font-size:12px;padding:8px}.test .row{font-size:16px}.test .row i{padding:10px}}
+@media print{section,article,.step[hidden]{display:block!important}aside,nav,.actions,footer{display:none}h1{font-size:25px}article{padding:0}body{font-size:13px}}
+#desk{width:100%;height:100%;align-self:stretch;z-index:2;position:relative;text-align:right}
+#desk .menu{padding:7px 20px;background:#ffffff75;font-size:14px;letter-spacing:.03em}
+#recToggle{background:#fff9;color:#ae1533;font-size:13px;padding:5px 13px;margin-right:18px}
+#desk .test{position:absolute;top:56px;right:4%;border-radius:25px;padding:11px 18px}
+#desk .demoHint{position:absolute;left:8%;right:8%;top:48%;text-align:center;color:#322858}
+#desk .demoHint strong{font-size:23px;display:block;margin-bottom:8px;letter-spacing:-.7px}
+.caption{pointer-events:none;z-index:3}
+</style>
+<main>
+<header><img width="37" src="%%Logo%%" alt="">Слышно <span>Для Mac &nbsp; / &nbsp; Версия 2.3</span></header>
+<section>
+<article>
+<nav aria-label="Шаги"></nav>
+<div aria-live="polite">
+<div class="step"><small>01 &nbsp; / &nbsp; Установка</small><h1>Привет.<br>Давай начнём.</h1>
+<p>Открой меню <strong>Apple → Об этом Mac</strong>. Нужна macOS 15 или новее. Версия подходит для Apple Silicon и Intel.</p>
+<p>Распакуй ZIP в Finder. В первый раз перенеси «Слышно» в <strong>«Программы»</strong> и открой. Для обновления дождись конца обработки, нажми «Выход» в старой версии и открой новую прямо из распакованной папки. Нажми «Обновить и открыть».</p>
+<p class="hint">Это тестовая версия без проверки Apple. Если Mac заблокирует запуск, остановись и попроси подписанную сборку.</p></div>
+<div class="step" hidden><small>02 &nbsp; / &nbsp; Без микрофона</small><h1>Проверим Mac.</h1>
+<p>В приложении нажми <strong>«Проверка»</strong> внизу слева. Если панель скрыта, верни её через значок волны рядом с часами.</p>
+<p>Программа проверит работу со звуком, расшифрует встроенный пример и восстановит его с одной дорожки. Интернет не нужен.</p>
+<p class="hint">Дождись результата. Даже если есть замечания, можно открыть отчёт и перейти к тесту устройств.</p></div>
+<div class="step" hidden><small>03 &nbsp; / &nbsp; Тест звука</small><h1>Слышно обоих?</h1>
+<p>Подключи наушники. В окне <strong>«Проверка Mac»</strong> нажми <strong>«Тест звука»</strong>. Разреши микрофон и запись экрана со звуком системы.</p>
+<p>Запусти отрывок здесь и скажи пару слов.</p>
+<audio controls loop preload="metadata" style="width:100%" aria-label="Тестовая речь" src="%%WAV%%"></audio>
+<p class="hint">Верхняя полоска — звук Mac, нижняя — голос. Нажми «Готово» или подожди 30 секунд. Тест не сохраняет звук. После перезапуска повтори шаги 2 и 3.</p></div>
+<div class="step" hidden><small>04 &nbsp; / &nbsp; Результат</small><h1>Один отчёт.</h1>
+<p>В окне проверки нажми <strong>«Открыть отчёт»</strong>. В открывшемся тексте нажми <strong>⌘ A</strong>, затем <strong>⌘ C</strong> и вставь текст в чат.</p>
+<p>В отчёте указаны только технические данные. Аудио, названия устройств и текст встречи туда не попадают.</p>
+<p class="hint">Чтобы вернуться к записи, нажми «Назад» в приложении. На следующем шаге можно попробовать управление на макете.</p></div>
+<div class="step" hidden><small>05 &nbsp; / &nbsp; Во время встречи</small><h1>Панель по вызову</h1>
+<p>С согласия участников нажми <strong>«Начать запись»</strong>. Панель скроется. Нажми <strong>REC</strong> в строке меню или <strong>⌘ ⇧ R</strong>, чтобы вернуть её.</p>
+<p>Кнопка Ⅱ ставит запись на паузу, ■ завершает её. После расшифровки открой «Мои встречи».</p>
+<p class="hint">Поменять клавиши можно в «Настройки → Вызов панели». После полного выхода используй «Открыть Слышно» в службах macOS. Подробнее в справке ниже.</p></div>
+</div>
+<div class="actions row"><button id="back" aria-label="Назад">←</button><button id="next">Дальше &nbsp; →</button></div>
+</article>
+<aside aria-label="Иллюстрация">
+<div class="panel" id="home">
+<div class="top"><img width="35" alt="" src="%%Logo%%">Слышно <div class="pill">Настройки</div><div class="pill" style="margin:0">×</div></div>
+<img class="wave" src="%%Glass%%" alt="">Всё готово к записи
+<div class="rec">Начать запись</div>
+<div class="row"><i>Тест звука</i><i>Мои встречи</i></div>
+<div class="row"><i id="demo">Проверка</i><i>Открыть текст</i><i>Выход</i></div>
+<div class="fine">Распознавание на Mac &nbsp; · &nbsp; GigaAM v3</div>
+</div>
+<div class="panel test" id="meters" hidden>
+<div class="row"><b class="red green"></b><strong>00:00:08</strong><div class="levels"><b></b><b></b></div><div class="pill">Готово</div></div>
+Оба сигнала есть<p>Фиолетовый — звук Mac, бирюзовый — голос.</p><p>Микрофон MacBook</p><div class="fine">Аудио не сохраняется. Тест длится 30 секунд.</div>
+</div>
+<div class="panel" id="record" hidden>
+<div class="top"><img width="34" alt="" src="%%Logo%%">Проверка Mac <div class="pill">Назад</div></div>
+<p style="margin:30px 0 16px;font-size:16px"><strong>Оба сигнала есть · отчёт готов</strong></p>
+<div class="row"><i>Тест звука</i><i class="focus">Открыть отчёт</i></div>
+<div class="row"><i>Пример</i><i>Инструкция</i></div>
+<div class="fine">Звук теста не сохраняется. Отправки нет.</div>
+</div>
+<div id="desk" hidden>
+<div class="menu"><button id="recToggle" aria-expanded="false" aria-controls="samplePanel">● REC</button> 10:42</div>
+<div class="panel test" id="samplePanel" hidden><div class="row"><b class="red"></b><strong>00:12:34</strong><div class="levels"><b></b><b></b></div><i>Ⅱ</i><i class="stop">■</i></div>Звук Mac &nbsp; · &nbsp; Микрофон</div>
+<div class="demoHint"><strong>Попробуй нажать REC</strong>Панель появится под строкой меню.</div>
+</div>
+<div class="caption">Макет приложения · без доступа к микрофону</div>
+</aside>
+</section>
+<footer><details><summary>Сочетания клавиш и помощь</summary>
+<p><strong>Во время записи.</strong> Красный индикатор REC остаётся в строке меню. Нажми его или ⌘⇧R, чтобы вызвать таймер и кнопки паузы и остановки. Повторное нажатие скроет панель. При переходе в другое приложение она тоже скрывается. Запись продолжается.</p>
+<p><strong>Сменить сочетание.</strong> В «Настройках» нажми кнопку рядом с «Вызов панели». Удерживай ⌘ или ⌃ и ещё одну клавишу из ⌘ ⌃ ⌥ ⇧, нажми букву или цифру. Esc отменяет настройку. Надпись соответствует английской раскладке. Если ⌘⇧R нужен в браузере, выбери другую комбинацию или нажми «Выкл.».</p>
+<p><strong>После полного выхода.</strong> В «Системных настройках → Клавиатура → Сочетания клавиш → Службы» назначь клавиши для «Открыть Слышно». Эта служба только открывает окно. Чтобы пользоваться одной комбинацией, выключи встроенную в «Слышно». Если службы нет, в приложении «Быстрые команды» создай команду с действием «Открыть приложение», выбери «Слышно» и добавь сочетание клавиш в сведениях о команде.</p>
+<p><strong>Нет сигнала.</strong> Проверь «Системные настройки → Конфиденциальность и безопасность». Найди «Слышно» в разделах микрофона и записи экрана и системного звука. Если 12 секунд не приходят данные с обоих источников, запись остановится. После изменения разрешений нажми «Выход» и открой приложение заново. В разделе «Звук → Вход» проверь микрофон. При смене микрофона начни новую запись.</p>
+<p><strong>Нет обновлений 90 с.</strong> Приложение ждёт следующий фрагмент. Не закрывай его. При ошибке нажми стрелку и выбери «Восстановить».</p>
+<p><strong>Ошибка чтения звука.</strong> Если ошибка повторится в «Проверке» или «Тесте звука», запиши название источника и код ошибки. При пропусках в тексте появится предупреждение, а фрагменты аудио останутся на Mac.</p>
+<p><strong>Запись прервалась.</strong> Освободи место и нажми «Восстановить → Повторить». До проверки текста сохрани исходные фрагменты. Полная запись удаляется после успешного сохранения текста. При ошибке или частичном восстановлении звук может остаться на Mac.</p>
+<p><strong>Где файлы?</strong> В «Моих встречах». Папку можно изменить в настройках. Для личных разговоров выбери папку без облачной синхронизации. Там же в настройках можно включить автозапуск и снова открыть инструкцию.</p>
+</details><span>macOS 15+ &nbsp; · &nbsp; Liquid Glass в macOS 26+</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),steps=[...document.querySelectorAll('.step')];let index=0;
+const dots=steps.map((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.querySelector('small').textContent);b.onclick=()=>show(i);$('nav').append(b);return b});
+$('#recToggle').onclick=()=>{const p=$('#samplePanel');p.hidden=!p.hidden;$('#recToggle').setAttribute('aria-expanded',!p.hidden);$('.demoHint').innerHTML=p.hidden?'<strong>Панель скрыта</strong>Запись продолжается.':'<strong>Панель открыта</strong>Нажми REC ещё раз, чтобы скрыть её.'};
+function show(i){$('#desk').hidden=i!==4;if(i!==2)$('audio').pause();index=i;steps.forEach((s,j)=>{s.hidden=i!==j;dots[j].setAttribute('aria-current',i===j)});
+$('#home').hidden=i>1;$('#meters').hidden=i!==2;$('#record').hidden=i!==3;$('#demo').classList.toggle('focus',i===1);
+$('#back').disabled=!i;$('#next').textContent=['К проверке  →','Проверить звук  →','К отчёту  →','К записи  →','В начало  ↺'][i]}
+$('#next').onclick=()=>show((index+1)%steps.length);$('#back').onclick=()=>show(Math.max(0,index-1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(Math.min(steps.length-1,index+1));if(e.key==='ArrowLeft')show(Math.max(0,index-1))});show(0)
+</script></html>
