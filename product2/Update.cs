@@ -12,7 +12,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
 partial class Setup {
-    const string Current="2.3.1";
+    const string Current="2.3.2";
     static string Marker {get{return Path.Combine(root,"installed");}}
     static Version Previous(){
         if(!Directory.Exists(root))return null;
@@ -34,12 +34,88 @@ partial class Setup {
             Directory.Delete(folder);
         }catch(IOException){}catch(UnauthorizedAccessException){}
     }
+    [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+    static extern bool CreateDirectory(string path,IntPtr security);
+
+    static bool Blocked(IOException e){
+        int code=e.HResult & 0xffff;
+        return code==5 || code==32 || code==33;
+    }
+    static void PublishFresh(string stage,List<string> paths,Dictionary<string,string> expected){
+        // Prefer atomic publication. A scanner can hold files without FILE_SHARE_DELETE.
+        for(int attempt=0;attempt<4;attempt++){
+            try{Directory.Move(stage,root);return;}
+            catch(UnauthorizedAccessException){}
+            catch(IOException e){if(!Blocked(e))throw;}
+            if(attempt<3)Thread.Sleep(100<<attempt);
+        }
+        // Never merge into a directory another process created during extraction.
+        if(!CreateDirectory(root,IntPtr.Zero)){
+            int error=Marshal.GetLastWin32Error();
+            if(error==5)throw new UnauthorizedAccessException(root);
+            throw new IOException("Не удалось создать папку программы. "+new System.ComponentModel.Win32Exception(error).Message);
+        }
+        var written=new List<string>();
+        try{
+            foreach(string name in paths.Concat(new[]{"installed"})){
+                string source=Path.Combine(stage,name),target=Path.Combine(root,name);
+                using(var input=File.OpenRead(source))
+                using(var output=new FileStream(target,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                    written.Add(target);
+                    input.CopyTo(output);
+                }
+                if(Digest(target)!=expected[name])throw new InvalidDataException("Ошибка копирования файла "+name);
+            }
+        }catch{
+            foreach(string path in written){
+                try{File.Delete(path);}catch(IOException){}catch(UnauthorizedAccessException){}
+            }
+            try{Directory.Delete(root);}catch(IOException){}catch(UnauthorizedAccessException){}
+            throw;
+        }
+    }
+    static void CheckFreshInstall(){
+        string stage=root+".stage-test";
+        Directory.CreateDirectory(stage);
+        string file=Path.Combine(stage,"sample");
+        File.WriteAllText(file,"verified");
+        File.WriteAllText(Path.Combine(stage,"installed"),Current);
+        var expected=new Dictionary<string,string>{{"sample",Digest(file)},{"installed",Digest(Path.Combine(stage,"installed"))}};
+        using(var held=File.OpenRead(file)){
+            try{PublishFresh(stage,new List<string>{"sample","missing"},expected);throw new Exception("missing file accepted");}
+            catch(FileNotFoundException){}
+            if(Directory.Exists(root))throw new Exception("partial install");
+            PublishFresh(stage,new List<string>{"sample"},expected);
+            if(!Directory.Exists(stage) || File.ReadAllText(Path.Combine(root,"sample"))!="verified" ||
+               File.ReadAllText(Marker)!=Current)throw new Exception("locked stage");
+            try{PublishFresh(stage,new List<string>{"sample"},expected);throw new Exception("collision");}
+            catch(IOException){}
+            if(File.ReadAllText(Path.Combine(root,"sample"))!="verified")throw new Exception("overwritten");
+        }
+        ClearScratch(stage);
+        ClearScratch(root);
+        ExtractFiles(true,-1,true);
+        if(Previous().ToString()!=Current)throw new Exception("locked payload");
+        Remove(true);
+        if(Directory.Exists(root))throw new Exception("locked payload cleanup");
+    }
     static void Extract(bool test=false,int failAfter=-1){
+        try{ExtractFiles(test,failAfter);}
+        catch(UnauthorizedAccessException e){throw AccessError(e);}
+        catch(IOException e){if(!Blocked(e))throw;throw AccessError(e);}
+    }
+    static IOException AccessError(Exception e){
+        return new IOException("Windows не разрешила запись или замену файлов в "+Path.GetDirectoryName(root)+
+            ". Закройте «Слышно» и повторите установку. Если ошибка повторится, передайте этот код и путь в ИТ-службу."+
+            Environment.NewLine+"Код "+(e.HResult & 0xffff)+". "+e.Message,e);
+    }
+    static void ExtractFiles(bool test,int failAfter,bool lockStage=false){
         Version previous=Previous();
         string stage=root+".stage-"+Guid.NewGuid().ToString("N"),backup=stage+".old";
         bool retain=false;
         var changed=new List<string>();
         var paths=new List<string>();
+        var expected=new Dictionary<string,string>();
         Directory.CreateDirectory(stage);
         try{
             var assembly=Assembly.GetExecutingAssembly();
@@ -51,14 +127,22 @@ partial class Setup {
                     if(Path.GetFileName(name)!=name || name.Contains(":") || name=="installed")throw new InvalidDataException();
                     string path=Path.Combine(stage,name);
                     entry.ExtractToFile(path);
-                    if(hashes.ReadLine()!=Digest(path)+" "+name)throw new InvalidDataException("Проверка файла не прошла: "+name);
+                    expected.Add(name,Digest(path));
+                    if(hashes.ReadLine()!=expected[name]+" "+name)throw new InvalidDataException("Проверка файла не прошла: "+name);
                     paths.Add(name);
                 }
                 if(hashes.ReadLine()!=null || !paths.Contains("Panel.exe") || !paths.Contains("Слышно.exe") ||
                    !paths.Contains("Remove.exe"))throw new InvalidDataException();
             }
             File.WriteAllText(Path.Combine(stage,"installed"),Current);
-            if(previous==null){Directory.Move(stage,root);return;}
+            if(previous==null){
+                expected.Add("installed",Digest(Path.Combine(stage,"installed")));
+                // Exercise the full payload with a reader blocking the directory rename.
+                using(var reader=test && lockStage ? File.OpenRead(Path.Combine(stage,"Panel.exe")) : null){
+                    PublishFresh(stage,paths,expected);
+                }
+                return;
+            }
             if(!previous.Equals(Previous()))throw new IOException("Установка изменилась. Запустите обновление ещё раз.");
             Directory.CreateDirectory(backup);
             paths.Add("installed"); // Commit the version only after every binary.

@@ -30,7 +30,7 @@ static class InstallView {
             w.FontFamily=new FontFamily(fonts+"#Prism Text, Segoe UI");
             w.Resources["Body"]=w.FontFamily;
             bool upgrade=old!=null;
-            bool repair=upgrade && old.Equals(new Version("2.3.1"));
+            bool repair=upgrade && old.Equals(new Version("2.3.2"));
             w.Title=upgrade?"Обновление · Слышно":"Установка · Слышно";
             w.Topmost=false;w.ShowInTaskbar=true;w.WindowStartupLocation=WindowStartupLocation.CenterScreen;
             ((Image)w.FindName("Mark")).Source=ImageFrom("Mark");
@@ -42,7 +42,7 @@ static class InstallView {
             home.Children.RemoveRange(1,home.Children.Count-1);
             var group=new StackPanel{Margin=new Thickness(22,0,22,22)};
             home.Children.Add(group);
-            group.Children.Add(new TextBlock{Text=upgrade?(repair?"Восстановить Слышно 2.3.1":"Обновить Слышно   "+old+"  →  2.3.1"):"Установка для этого пользователя",FontFamily=(FontFamily)w.Resources["Display"],FontSize=17});
+            group.Children.Add(new TextBlock{Text=upgrade?(repair?"Восстановить Слышно 2.3.2":"Обновить Слышно   "+old+"  →  2.3.2"):"Установка для этого пользователя",FontFamily=(FontFamily)w.Resources["Display"],FontSize=17});
             group.Children.Add(new TextBlock{Text=upgrade?"Встречи, очередь, настройки и автозапуск сохранятся. Программа перезапустится после проверки файлов.":"Модель GigaAM v3 уже в комплекте. Звук и текст обрабатываются на этом компьютере.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,7,0,12),Foreground=Brushes.DarkSlateGray});
             group.Children.Add(new TextBlock{Text=target,ToolTip=target,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=12,Foreground=Brushes.SlateGray});
             var check=new CheckBox{Content="Запускать при входе в Windows",IsChecked=true,Margin=new Thickness(0,17,0,18),VerticalContentAlignment=VerticalAlignment.Center};

@@ -14,10 +14,10 @@ if sys.argv[1] in ("zip", "list"):
 if sys.argv[1] == "list":
     Path("build/v2/list.txt").write_text("\n".join(str(p.relative_to(base)) for p in items), "utf8")
 elif sys.argv[1] == "zip":
-    with ZipFile("dist/2.3.1/Slyshno-portable.zip","w",ZIP_DEFLATED,compresslevel=6) as archive:
+    with ZipFile("dist/2.3.2/Slyshno-portable.zip","w",ZIP_DEFLATED,compresslevel=6) as archive:
         for path in items:
             archive.write(path,path.relative_to(base))
-    with ZipFile("dist/2.3.1/Slyshno-portable.zip") as archive:
+    with ZipFile("dist/2.3.2/Slyshno-portable.zip") as archive:
         assert archive.testzip() is None
     with ZipFile("build/v2/payload.zip","w",ZIP_DEFLATED,compresslevel=6) as archive:
         for path in items+[base/"Remove.exe"]:
@@ -36,8 +36,8 @@ elif sys.argv[1] == "sample":
     (sample/"1-0.pcm").write_bytes(bytes(len(pcm)))
 
 else:
-    with Path("dist/2.3.1/SHA256SUMS.txt").open("w",encoding="utf8") as out:
-        for file in sorted(Path("dist/2.3.1").iterdir()):
+    with Path("dist/2.3.2/SHA256SUMS.txt").open("w",encoding="utf8") as out:
+        for file in sorted(Path("dist/2.3.2").iterdir()):
             if file.suffix in (".exe",".zip"):
                 with file.open("rb") as f:
                     print(hashlib.file_digest(f,"sha256").hexdigest(),file.name,file=out)

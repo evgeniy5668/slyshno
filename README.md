@@ -6,13 +6,15 @@
 
 ## Скачать
 
+**Windows 2.3.2.** Если при установке появился отказ в доступе к папке `Slyshno.stage-…`, скачайте установщик заново. Исправили сбой при блокировке переименования этой папки. Если на рабочем компьютере запрещена запись в папку программ, обратитесь в ИТ-службу.
+
 | Платформа | Что выбрать |
 | --- | --- |
-| Windows x64, .NET Framework 4.8 | [Установщик 2.3.1](https://github.com/evgeniy5668/slyshno/releases/download/desktop-2.3.1/Slyshno-Setup.exe) для текущего пользователя |
-| Windows x64 без установки | [Portable 2.3.1](https://github.com/evgeniy5668/slyshno/releases/download/desktop-2.3.1/Slyshno-portable.zip) |
+| Windows x64, .NET Framework 4.8 | [Установщик 2.3.2](https://github.com/evgeniy5668/slyshno/releases/download/desktop-2.3.2/Slyshno-Setup.exe) для текущего пользователя |
+| Windows x64 без установки | [Portable 2.3.2](https://github.com/evgeniy5668/slyshno/releases/download/desktop-2.3.2/Slyshno-portable.zip) |
 | macOS 15 и новее, Apple Silicon и Intel | [Универсальная сборка 2.3.0](https://github.com/evgeniy5668/slyshno/releases/download/desktop-2.3.1/Slyshno-Mac-2.3.0.zip) |
 
-В комплекте уже есть модель. Архив **Source code** на GitHub предназначен для разработки. [Все файлы релиза](https://github.com/evgeniy5668/slyshno/releases/tag/desktop-2.3.1) · [SHA-256](docs/SHA256SUMS.txt) · [Что проверено](docs/TESTS.md)
+В комплекте уже есть модель. Архив **Source code** на GitHub предназначен для разработки. [Все файлы релиза](https://github.com/evgeniy5668/slyshno/releases/tag/desktop-2.3.2) · [SHA-256](docs/SHA256SUMS.txt) · [Что проверено](docs/TESTS.md)
 
 Это тестовые сборки. Windows EXE без цифровой подписи. На Mac используется подпись ad hoc без Developer ID и нотариализации. Сборка Mac прошла структурные проверки на Windows, запуск на macOS ещё нужно подтвердить. Если система или правила организации запрещают запуск, не отключайте защиту.
 

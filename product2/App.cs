@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using Forms=System.Windows.Forms;
 
-[assembly: System.Reflection.AssemblyVersion("2.3.1.0")]
+[assembly: System.Reflection.AssemblyVersion("2.3.2.0")]
 partial class Shell : Forms.NativeWindow {
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hwnd,int id,uint mods,uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hwnd,int id);

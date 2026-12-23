@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("2.3.1.0")]
+[assembly: AssemblyVersion("2.3.2.0")]
 partial class Setup {
     const string Key=@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Slyshno";
     const string Run=@"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -65,6 +65,7 @@ partial class Setup {
                 InstallView.Show(@"C:\Users\User\AppData\Local\Programs\Slyshno",true,out ignored);
                 InstallView.Show("Slyshno",true,out ignored,new Version("2.1.0"));
 #endif
+                CheckFreshInstall();
                 Extract(true);
                 File.WriteAllText(Path.Combine(root,"keep.md"),"keep");
                 CheckUpgrade();
@@ -74,7 +75,7 @@ partial class Setup {
                 using(var p=Process.Start(check)){p.WaitForExit();if(p.ExitCode!=0)throw new IOException("ASR "+p.ExitCode);}
                 Remove(true);
                 if(Directory.GetFileSystemEntries(root).Length!=1 || !File.Exists(Path.Combine(root,"keep.md")))throw new IOException("remove");
-                File.WriteAllText("install-test.txt","PASS upgrade rollback downgrade preserve preview ASR remove "+root);
+                File.WriteAllText("install-test.txt","PASS locked-stage collision cleanup fresh upgrade rollback downgrade preserve preview ASR remove "+root);
                 return 0;
             }
 #if REMOVE
